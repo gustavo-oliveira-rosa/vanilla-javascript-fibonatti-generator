@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Sequência Fibonacci</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .math-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            opacity: 0.3;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .controls-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .controls-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .input-group h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn {
+            padding: 18px 30px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .results-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #3498db;
+        }
+
+        .stat-card h4 {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .fibonacci-sequence {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .fibonacci-number {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .fibonacci-number:hover {
+            border-color: #3498db;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .fibonacci-number.prime {
+            border-color: #e74c3c;
+            background: #ffeaea;
+        }
+
+        .fibonacci-number.even {
+            border-color: #3498db;
+            background: #e8f4f8;
+        }
+
+        .fibonacci-number.odd {
+            border-color: #f39c12;
+            background: #fef5e7;
+        }
+
+        .number-index {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 0.7em;
+            color: #7f8c8d;
+        }
+
+        .visualization-section {
+            background: #34495e;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .visualization-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .spiral-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        canvas {
+            border-radius: 10px;
+            background: white;
+        }
+
+        .info-section {
+            background: #ecf0f1;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .info-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        .golden-ratio {
+            background: #fff9e6;
+            border-left-color: #f39c12;
+        }
+
+        .examples-section {
+            margin-top: 25px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .example-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-align: center;
+        }
+
+        .example-item:hover {
+            background: #e9ecef;
+        }
+
+        .example-title {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .example-value {
+            font-weight: bold;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+
+        .legend-prime {
+            background: #ffeaea;
+            border: 2px solid #e74c3c;
+        }
+
+        .legend-even {
+            background: #e8f4f8;
+            border: 2px solid #3498db;
+        }
+
+        .legend-odd {
+            background: #fef5e7;
+            border: 2px solid #f39c12;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .results-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .fibonacci-sequence {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="math-icon">🔢</div>
+            <h1>🔢 Sequência Fibonacci</h1>
+            <p>Explore a matemática da sequência mais famosa do mundo</p>
+        </div>
+
+        <div class="content">
+            <div class="controls-section">
+                <div class="input-group">
+                    <h3>⚙️ Configurações</h3>
+                    <label for="generationType">Tipo de Geração</label>
+                    <select id="generationType">
+                        <option value="count">Por quantidade de termos</option>
+                        <option value="maxValue">Por valor máximo</option>
+                    </select>
+
+                    <label for="parameter">Parâmetro</label>
+                    <input type="number" id="parameter" value="20" min="1" max="1000">
+
+                    <label for="startFrom">Iniciar a partir de:</label>
+                    <select id="startFrom">
+                        <option value="0">0, 1, 1, 2, 3, 5...</option>
+                        <option value="1">1, 1, 2, 3, 5, 8...</option>
+                    </select>
+
+                    <button class="btn btn-primary" onclick="generateFibonacci()">Gerar Sequência</button>
+                    <button class="btn btn-success" onclick="exportSequence()">📋 Exportar Sequência</button>
+                </div>
+
+                <div class="input-group">
+                    <h3>🎯 Exemplos Rápidos</h3>
+                    <div class="examples-grid">
+                        <div class="example-item" onclick="setExample(10, 'count')">
+                            <div class="example-title">10 primeiros termos</div>
+                            <div class="example-value">10 termos</div>
+                        </div>
+                        <div class="example-item" onclick="setExample(100, 'maxValue')">
+                            <div class="example-title">Até valor 100</div>
+                            <div class="example-value">Max: 100</div>
+                        </div>
+                        <div class="example-item" onclick="setExample(50, 'count')">
+                            <div class="example-title">50 primeiros termos</div>
+                            <div class="example-value">50 termos</div>
+                        </div>
+                        <div class="example-item" onclick="setExample(1000, 'maxValue')">
+                            <div class="example-title">Até valor 1000</div>
+                            <div class="example-value">Max: 1000</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 10px;">🔍 Análise Avançada</h4>
+                        <button class="btn btn-warning" onclick="analyzeSequence()">Analisar Sequência</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="results-header">
+                    <h2 style="color: #2c3e50;">📊 Resultados</h2>
+                    <div id="sequenceInfo" style="color: #7f8c8d;">Sequência não gerada</div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-card">
+                        <h4>Total de Termos</h4>
+                        <div class="stat-value" id="totalTerms">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Maior Valor</h4>
+                        <div class="stat-value" id="maxValue">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Soma Total</h4>
+                        <div class="stat-value" id="sumValue">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Razão Áurea Aprox.</h4>
+                        <div class="stat-value" id="goldenRatio">0</div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-prime"></div>
+                        <span>Números Primos</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-even"></div>
+                        <span>Números Pares</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-odd"></div>
+                        <span>Números Ímpares</span>
+                    </div>
+                </div>
+
+                <div class="fibonacci-sequence" id="sequenceContainer">
+                    <div style="text-align: center; color: #7f8c8d; grid-column: 1 / -1; padding: 40px;">
+                        Clique em "Gerar Sequência" para começar
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-section">
+                <h3>🎨 Visualização da Espiral Fibonacci</h3>
+                <div class="spiral-container">
+                    <canvas id="fibonacciSpiral" width="800" height="300"></canvas>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3 style="color: #2c3e50; text-align: center; margin-bottom: 20px;">ℹ️ Sobre a Sequência Fibonacci</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>📖 Definição</h4>
+                        <p>A sequência de Fibonacci é uma sequência infinita onde cada termo é a soma dos dois anteriores: F(n) = F(n-1) + F(n-2), começando com 0 e 1.</p>
+                    </div>
+                    <div class="info-card golden-ratio">
+                        <h4>🌟 Razão Áurea</h4>
+                        <p>A razão entre números consecutivos de Fibonacci se aproxima da Razão Áurea (φ ≈ 1.6180339887), um número irracional encontrado na natureza e na arte.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>🌿 Na Natureza</h4>
+                        <p>Aparece em conchas, flores, galáxias e até no corpo humano. Os números de pétalas, sementes de girassol e ramos de árvores seguem padrões fibonacci.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">Sequência gerada com sucesso!</div>
+
+    <script>
+        // Elementos DOM
+        const generationType = document.getElementById('generationType');
+        const parameter = document.getElementById('parameter');
+        const startFrom = document.getElementById('startFrom');
+        const sequenceContainer = document.getElementById('sequenceContainer');
+        const totalTerms = document.getElementById('totalTerms');
+        const maxValue = document.getElementById('maxValue');
+        const sumValue = document.getElementById('sumValue');
+        const goldenRatio = document.getElementById('goldenRatio');
+        const sequenceInfo = document.getElementById('sequenceInfo');
+        const canvas = document.getElementById('fibonacciSpiral');
+        const ctx = canvas.getContext('2d');
+
+        let currentSequence = [];
+
+        // Verificar se um número é primo
+        function isPrime(num) {
+            if (num <= 1) return false;
+            if (num <= 3) return true;
+            if (num % 2 === 0 || num % 3 === 0) return false;
+            
+            for (let i = 5; i * i <= num; i += 6) {
+                if (num % i === 0 || num % (i + 2) === 0) return false;
+            }
+            return true;
+        }
+
+        // Gerar sequência Fibonacci
+        function generateFibonacci() {
+            const type = generationType.value;
+            const param = parseInt(parameter.value);
+            const start = parseInt(startFrom.value);
+            
+            if (isNaN(param) || param < 1) {
+                showNotification('Por favor, insira um parâmetro válido', 'error');
+                return;
+            }
+
+            let sequence = [];
+            
+            if (start === 0) {
+                sequence = [0, 1];
+            } else {
+                sequence = [1, 1];
+            }
+
+            if (type === 'count') {
+                // Gerar por quantidade de termos
+                for (let i = sequence.length; i < param; i++) {
+                    sequence.push(sequence[i-1] + sequence[i-2]);
+                }
+                sequence = sequence.slice(0, param);
+                sequenceInfo.textContent = `${param} primeiros termos da sequência`;
+            } else {
+                // Gerar até valor máximo
+                let i = sequence.length;
+                while (true) {
+                    const next = sequence[i-1] + sequence[i-2];
+                    if (next > param) break;
+                    sequence.push(next);
+                    i++;
+                }
+                sequenceInfo.textContent = `Sequência até o valor ${param}`;
+            }
+
+            currentSequence = sequence;
+            displaySequence(sequence);
+            updateStats(sequence);
+            drawFibonacciSpiral(sequence);
+            showNotification('Sequência gerada com sucesso!');
+        }
+
+        // Exibir sequência
+        function displaySequence(sequence) {
+            sequenceContainer.innerHTML = '';
+            
+            if (sequence.length === 0) {
+                sequenceContainer.innerHTML = '<div style="text-align: center; color: #7f8c8d; grid-column: 1 / -1; padding: 40px;">Nenhum número na sequência</div>';
+                return;
+            }
+
+            sequence.forEach((num, index) => {
+                const numberElement = document.createElement('div');
+                numberElement.className = 'fibonacci-number';
+                numberElement.innerHTML = `<span class="number-index">${index}</span>${formatNumber(num)}`;
+                
+                // Adicionar classes baseadas nas propriedades do número
+                if (isPrime(num)) {
+                    numberElement.classList.add('prime');
+                } else if (num % 2 === 0) {
+                    numberElement.classList.add('even');
+                } else {
+                    numberElement.classList.add('odd');
+                }
+                
+                // Tooltip com informações
+                numberElement.title = `F(${index}) = ${num}\n${isPrime(num) ? 'Primo' : num % 2 === 0 ? 'Par' : 'Ímpar'}`;
+                
+                numberElement.addEventListener('click', () => {
+                    copyToClipboard(num.toString());
+                    showNotification(`Número ${num} copiado!`);
+                });
+                
+                sequenceContainer.appendChild(numberElement);
+            });
+            
+            sequenceContainer.classList.add('fade-in');
+            setTimeout(() => sequenceContainer.classList.remove('fade-in'), 500);
+        }
+
+        // Atualizar estatísticas
+        function updateStats(sequence) {
+            if (sequence.length === 0) return;
+            
+            totalTerms.textContent = sequence.length;
+            maxValue.textContent = formatNumber(Math.max(...sequence));
+            
+            const sum = sequence.reduce((a, b) => a + b, 0);
+            sumValue.textContent = formatNumber(sum);
+            
+            // Calcular aproximação da razão áurea
+            if (sequence.length >= 3) {
+                const ratio = sequence[sequence.length-1] / sequence[sequence.length-2];
+                goldenRatio.textContent = ratio.toFixed(10);
+            } else {
+                goldenRatio.textContent = 'N/A';
+            }
+        }
+
+        // Desenhar espiral Fibonacci
+        function drawFibonacciSpiral(sequence) {
+            // Limpar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if (sequence.length < 3) return;
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 2; // Escala para visualização
+            
+            ctx.strokeStyle = '#3498db';
+            ctx.fillStyle = 'rgba(52, 152, 219, 0.1)';
+            ctx.lineWidth = 2;
+            
+            let x = centerX;
+            let y = centerY;
+            let direction = 0; // 0: direita, 1: baixo, 2: esquerda, 3: cima
+            
+            // Desenhar quadrados e arcos
+            for (let i = 1; i < Math.min(sequence.length, 10); i++) {
+                const size = sequence[i] * scale;
+                
+                ctx.strokeRect(x, y, size, size);
+                
+                // Desenhar arco
+                ctx.beginPath();
+                switch (direction) {
+                    case 0: // Direita
+                        ctx.arc(x + size, y, size, Math.PI, Math.PI * 1.5);
+                        break;
+                    case 1: // Baixo
+                        ctx.arc(x + size, y + size, size, Math.PI * 1.5, Math.PI * 2);
+                        break;
+                    case 2: // Esquerda
+                        ctx.arc(x, y + size, size, 0, Math.PI * 0.5);
+                        break;
+                    case 3: // Cima
+                        ctx.arc(x, y, size, Math.PI * 0.5, Math.PI);
+                        break;
+                }
+                ctx.stroke();
+                
+                // Atualizar posição para próximo quadrado
+                switch (direction) {
+                    case 0: // Direita
+                        y -= sequence[i-1] * scale;
+                        break;
+                    case 1: // Baixo
+                        x -= sequence[i-1] * scale;
+                        break;
+                    case 2: // Esquerda
+                        y += sequence[i-1] * scale;
+                        break;
+                    case 3: // Cima
+                        x += sequence[i-1] * scale;
+                        break;
+                }
+                
+                direction = (direction + 1) % 4;
+            }
+        }
+
+        // Analisar sequência
+        function analyzeSequence() {
+            if (currentSequence.length === 0) {
+                showNotification('Gere uma sequência primeiro!', 'error');
+                return;
+            }
+            
+            const primes = currentSequence.filter(isPrime);
+            const evens = currentSequence.filter(num => num % 2 === 0);
+            const odds = currentSequence.filter(num => num % 2 !== 0);
+            
+            const analysis = `
+Análise da Sequência Fibonacci:
+• Total de números: ${currentSequence.length}
+• Números primos: ${primes.length} (${primes.join(', ')})
+• Números pares: ${evens.length}
+• Números ímpares: ${odds.length}
+• Soma total: ${currentSequence.reduce((a, b) => a + b, 0)}
+• Maior número: ${Math.max(...currentSequence)}
+• Menor número: ${Math.min(...currentSequence)}
+• Razão aproximada: ${currentSequence.length >= 3 ? (currentSequence[currentSequence.length-1] / currentSequence[currentSequence.length-2]).toFixed(10) : 'N/A'}
+            `;
+            
+            showNotification('Análise concluída! Verifique o console.', 'success');
+            console.log(analysis);
+        }
+
+        // Exportar sequência
+        function exportSequence() {
+            if (currentSequence.length === 0) {
+                showNotification('Nenhuma sequência para exportar!', 'error');
+                return;
+            }
+            
+            const sequenceText = `Sequência Fibonacci:\n${currentSequence.join(', ')}\n\nTotal de termos: ${currentSequence.length}\nSoma total: ${currentSequence.reduce((a, b) => a + b, 0)}`;
+            
+            copyToClipboard(sequenceText);
+            showNotification('Sequência copiada para a área de transferência!');
+        }
+
+        // Definir exemplo
+        function setExample(value, type) {
+            parameter.value = value;
+            generationType.value = type;
+            generateFibonacci();
+        }
+
+        // Copiar para área de transferência
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).catch(() => {
+                // Fallback para navegadores mais antigos
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+            });
+        }
+
+        // Formatar número (adicionar separadores de milhar)
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        // Mostrar notificação
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = type === 'error' ? '#e74c3c' : '#27ae60';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            generateFibonacci(); // Gerar sequência inicial
+        });
+
+        // Permitir Enter para gerar
+        parameter.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                generateFibonacci();
+            }
+        });
+
+        // Atualizar automaticamente quando mudar o tipo
+        generationType.addEventListener('change', function() {
+            if (this.value === 'count') {
+                parameter.placeholder = 'Número de termos';
+                parameter.min = 1;
+                parameter.max = 1000;
+            } else {
+                parameter.placeholder = 'Valor máximo';
+                parameter.min = 1;
+                parameter.max = 1000000;
+            }
+        });
+    </script>
+</body>
+</html>
